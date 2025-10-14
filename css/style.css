@@ -1,0 +1,456 @@
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;transition:background .4s,color .4s,box-shadow .4s;}
+body{background:radial-gradient(circle at top left,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow-x:hidden;}
+body.light{background:linear-gradient(to right,#f9f9f9,#e6f7f7);color:#000;}
+header{backdrop-filter:blur(15px);background:rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:space-between;padding:12px 25px;position:fixed;width:100%;top:0;z-index:10;}
+body.light header{background:rgba(255,255,255,0.8);border-bottom:1px solid rgba(0,0,0,0.1);}
+.menu-btn{font-size:24px;cursor:pointer;color:#00ffff;}
+.menu-btn:hover{color:#00b3b3;}
+.logo{color:#00ffff;font-size:20px;font-weight:600;}
+body.light .logo{color:#008080;}
+.top-buttons{display:flex;gap:12px;align-items:center;}
+.top-buttons button{background:linear-gradient(45deg,#00ffff,#007777);color:#000;border:none;padding:8px 16px;border-radius:30px;font-weight:600;cursor:pointer;transition:.3s;}
+.top-buttons button:hover{transform:translateY(-2px);box-shadow:0 0 15px #00ffff;}
+
+/* 🌗 Toggle Switch Style */
+.switch{position:relative;display:inline-block;width:55px;height:28px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#008080;transition:.4s;border-radius:34px;box-shadow:0 0 10px rgba(0,255,255,0.4);}
+.slider:before{position:absolute;content:"🌙";height:22px;width:22px;left:3px;bottom:3px;background-color:white;border-radius:50%;transition:.4s;text-align:center;line-height:22px;font-size:14px;}
+input:checked + .slider{background-color:#00ffff;box-shadow:0 0 15px #00ffff;}
+input:checked + .slider:before{transform:translateX(26px);content:"🌞";}
+
+.sidebar{position:fixed;top:60px;left:-250px;width:230px;height:calc(100% - 60px);background:rgba(0,0,0,0.4);backdrop-filter:blur(15px);border-right:1px solid rgba(255,255,255,0.1);transition:.4s ease;padding-top:20px;z-index:5;}
+.sidebar.active{left:0;}
+body.light .sidebar{background:rgba(255,255,255,0.9);border-right:1px solid rgba(0,0,0,0.1);}
+.sidebar ul{list-style:none;}
+.sidebar li{padding:15px 25px;cursor:pointer;color:#ccc;transition:.3s;}
+.sidebar li:hover{color:#00ffff;background:rgba(255,255,255,0.05);}
+main{flex:1;margin-top:80px;display:flex;justify-content:center;align-items:center;padding:20px;}
+.translator-box{width:90%;max-width:1000px;background:rgba(255,255,255,0.05);border-radius:20px;box-shadow:0 0 25px rgba(0,255,255,0.15);backdrop-filter:blur(20px);padding:30px;text-align:center;margin-bottom:50px;}
+.languages{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;}
+.lang{background:rgba(255,255,255,0.1);padding:10px 25px;border-radius:15px;font-weight:500;color:#00ffff;cursor:pointer;}
+.lang:hover{background:rgba(0,255,255,0.15);}
+.boxes{display:flex;gap:25px;justify-content:space-between;flex-wrap:wrap;}
+.box{flex:1;min-width:320px;background:rgba(255,255,255,0.07);border-radius:15px;box-shadow:0 0 10px rgba(0,255,255,0.1);padding:20px;}
+textarea{width:100%;height:250px;border:none;background:transparent;color:inherit;font-size:16px;resize:none;outline:none;}
+.output{color:#bbb;font-size:16px;text-align:left;height:250px;overflow-y:auto;direction:rtl;}
+.translate-btn{margin-top:30px;background:linear-gradient(45deg,#00ffff,#00b3b3);border:none;padding:14px 35px;border-radius:25px;font-size:17px;font-weight:600;color:#000;cursor:pointer;}
+.translate-btn:hover{box-shadow:0 0 20px #00ffff;transform:translateY(-2px);}
+footer{background:linear-gradient(to top,rgba(10,20,25,0.95),rgba(20,40,50,0.85),rgba(30,60,70,0.6));backdrop-filter:blur(15px);padding:60px 80px;display:flex;justify-content:center;gap:100px;flex-wrap:wrap;border-top:1px solid rgba(0,255,255,0.15);}
+body.light footer{background:linear-gradient(to top,#f1ffff,#e6f7f7);border-top:1px solid rgba(0,0,0,0.1);}
+footer div{min-width:180px;}
+footer h3{color:#00ffff;margin-bottom:10px;font-size:18px;}
+body.light footer h3{color:#008080;}
+footer a{display:block;text-decoration:none;color:#ccc;margin-bottom:6px;font-size:14px;}
+body.light footer a{color:#444;}
+footer a:hover{color:#00ffff;text-shadow:0 0 5px #00ffff;}
+body.light footer a:hover{color:#008080;}
+footer p{color:#aaa;font-size:13px;text-align:center;width:100%;margin-top:20px;}
+body.light footer p{color:#555;}
+.overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);z-index:100;justify-content:center;align-items:center;}
+.overlay.active{display:flex;}
+.popup-box{background:rgba(255,255,255,0.1);padding:40px 50px;border-radius:20px;box-shadow:0 0 25px rgba(0,255,255,0.2);text-align:center;width:380px;backdrop-filter:blur(20px);position:relative;}
+body.light .popup-box{background:rgba(255,255,255,0.95);box-shadow:0 0 15px rgba(0,128,128,0.2);}
+.popup-box h2{color:#00ffff;margin-bottom:20px;}
+.popup-box input{width:100%;padding:12px;margin:10px 0;border:none;border-radius:10px;background:rgba(255,255,255,0.15);color:#fff;outline:none;}
+body.light .popup-box input{background:#f2f2f2;color:#000;}
+.popup-box button{width:100%;padding:12px;border:none;border-radius:10px;margin-top:10px;font-weight:600;cursor:pointer;background:linear-gradient(45deg,#00ffff,#00b3b3);color:#000;}
+.popup-box button:hover{box-shadow:0 0 15px #00ffff;}
+.forgot{display:block;text-align:right;margin-top:-5px;margin-bottom:15px;font-size:13px;color:#00ffff;text-decoration:none;}
+.forgot:hover{text-decoration:underline;color:#00b3b3;}
+.social-login{margin-top:20px;}
+.social-login button{width:100%;padding:10px;border:none;border-radius:10px;margin:6px 0;font-weight:600;cursor:pointer;transition:.3s;color:#fff;}
+.google-btn{background:#db4437;}
+.facebook-btn{background:#3b5998;}
+.apple-btn{background:#000;}
+.social-login button:hover{opacity:.85;}
+.close-btn{position:absolute;top:15px;right:20px;font-size:20px;cursor:pointer;color:#00ffff;}
+.close-btn:hover{color:#00b3b3;}
+
+
+
+
+/* ✨ Fancy Hover Animations and Floating Effects */
+#features div[style*="background"] {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+#features div[style*="background"]:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+/* Translator box hover animation */
+.translator-box {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.translator-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 35px rgba(0, 255, 255, 0.3);
+}
+
+/* Subtle moving background effect on hover */
+.translator-box::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,255,0.08) 0%, transparent 70%);
+  transform: rotate(45deg);
+  animation: floatLight 6s linear infinite;
+  z-index: 0;
+}
+@keyframes floatLight {
+  0% { transform: translate(0,0) rotate(45deg); }
+  50% { transform: translate(30px,30px) rotate(45deg); }
+  100% { transform: translate(0,0) rotate(45deg); }
+}
+.translator-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+
+/* Hero Section Animations */
+#hero h1 {
+  animation: fadeInDown 1.2s ease forwards;
+}
+#hero p {
+  animation: fadeInUp 1.2s ease forwards;
+  animation-delay: 0.3s;
+}
+#hero button {
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  from { box-shadow: 0 0 10px #00ffff; transform: scale(1); }
+  to { box-shadow: 0 0 25px #00ffff; transform: scale(1.05); }
+}
+
+
+
+/* Floating card effect for features */
+#features div[style*="background"] {
+  animation: floatCard 5s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+
+
+
+#bgCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+}
+
+
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 60px 20px;
+}
+
+.feature-card {
+  position: relative;
+  width: 250px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(0, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.feature-card i {
+  font-size: 40px;
+  color: #00ffff;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+  color: #00ffff;
+}
+
+.feature-card p {
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+/* ✨ Neon border animation on hover */
+/* 🌟 Neon border that softly fades in and pulses on hover */
+.feature-card {
+  position: relative;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(0, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #00ffff, transparent, #00ffff);
+  background-size: 200% 200%;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: neonGlow 2s ease-in-out infinite alternate;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+/* 🌀 Soft glowing animation */
+@keyframes neonGlow {
+  0% {
+    box-shadow: 0 0 10px #00ffff, inset 0 0 10px #00ffff;
+    background-position: 0% 50%;
+  }
+  50% {
+    box-shadow: 0 0 25px #00ffff, inset 0 0 20px #00ffff;
+    background-position: 100% 50%;
+  }
+  100% {
+    box-shadow: 0 0 10px #00ffff, inset 0 0 10px #00ffff;
+    background-position: 0% 50%;
+  }
+}
+
+
+/* Glow + lift effect */
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px #00ffff66;
+}
+
+
+
+
+.features-section {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.features-section h2 {
+  font-size: 36px;
+  color: #00ffff;
+  margin-bottom: 50px;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.feature-card {
+  position: relative;
+  width: 230px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(0, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px 20px;
+  color: white;
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+.feature-card h3 {
+  color: #00ffff;
+  margin: 10px 0;
+}
+
+.feature-card p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ✨ Neon glow animation */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #00ffff, transparent, #00ffff);
+  background-size: 200% 200%;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: neonGlow 2s ease-in-out infinite alternate;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+@keyframes neonGlow {
+  0% {
+    box-shadow: 0 0 10px #00ffff, inset 0 0 10px #00ffff;
+    background-position: 0% 50%;
+  }
+  50% {
+    box-shadow: 0 0 25px #00ffff, inset 0 0 20px #00ffff;
+    background-position: 100% 50%;
+  }
+  100% {
+    box-shadow: 0 0 10px #00ffff, inset 0 0 10px #00ffff;
+    background-position: 0% 50%;
+  }
+}
+
+
+
+.sidebar {
+  transition: left 0.4s ease;
+}
+
+
+
+.lang-select-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.lang-select {
+  background: rgba(255, 255, 255, 0.1);
+  color: #35bfbfff;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 6px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: 0.3s;
+}
+
+.lang-select:hover {
+  background: rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+body.light .lang-select {
+  background: rgba(0, 0, 0, 0.05);
+  color: #008080;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* The swap button between boxes */
+.swap-btn {
+  align-self: center;
+  font-size: 28px;
+  color: #00ffff;
+  cursor: pointer;
+  transition: transform 0.3s, color 0.3s;
+}
+.swap-btn:hover {
+  transform: rotate(180deg) scale(1.2);
+  color: #00b3b3;
+}
+
+/* Adjust box layout spacing */
+.boxes {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.box {
+  flex: 1;
+  min-width: 320px;
+  position: relative;
+}
+
+
+
+
+
+
+
+
+
+.spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00ffff;
+  pointer-events: none;
+  animation: sparkleFade 0.8s linear forwards;
+}
+@keyframes sparkleFade {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3); }
+}
+
+
+
+
+
+
+
+
+
+
